@@ -1157,7 +1157,7 @@
           />
           <div class="term" aria-hidden="true">
             <div>
-              <span class="p">$</span> python train.py --model efficientnetb0
+              <span class="p">$</span> python train.py --model mobilenetv2
             </div>
             <div class="ok">✓ pre-trained weights loaded</div>
             <div><span class="p">$</span> <span class="cursor"></span></div>
@@ -1259,8 +1259,7 @@
               ><span class="tool">Computer Vision</span
               ><span class="tool">CNNs</span
               ><span class="tool">Transfer Learning</span
-              ><span class="tool">MobileNetV2</span
-              ><span class="tool">EfficientNetB0</span>
+              ><span class="tool">MobileNetV2</span>
             </div>
           </div>
           <div class="tools-group">
@@ -1318,21 +1317,22 @@
               ><span style="margin-left: 6px">insect_classifier.ipynb</span>
             </div>
             <pre><span class="k">import</span> tensorflow <span class="k">as</span> tf
-<span class="k">from</span> tensorflow.keras.applications <span class="k">import</span> EfficientNetB0
+<span class="k">from</span> tensorflow.keras.applications <span class="k">import</span> MobileNetV2
 
 <span class="c"># Pre-trained ImageNet backbone, frozen for transfer learning</span>
-base = <span class="f">EfficientNetB0</span>(include_top=<span class="k">False</span>, weights=<span class="s">"imagenet"</span>,
-                      input_shape=(<span class="o">224</span>, <span class="o">224</span>, <span class="o">3</span>))
+base = <span class="f">MobileNetV2</span>(include_top=<span class="k">False</span>, weights=<span class="s">"imagenet"</span>,
+                   input_shape=(<span class="o">192</span>, <span class="o">192</span>, <span class="o">3</span>))
 base.trainable = <span class="k">False</span>
 
 model = tf.keras.<span class="f">Sequential</span>([
     base,
     tf.keras.layers.<span class="f">GlobalAveragePooling2D</span>(),
-    tf.keras.layers.<span class="f">Dropout</span>(<span class="o">0.3</span>),
+    tf.keras.layers.<span class="f">Dense</span>(<span class="o">128</span>, activation=<span class="s">"relu"</span>),
+    tf.keras.layers.<span class="f">Dropout</span>(<span class="o">0.5</span>),
     tf.keras.layers.<span class="f">Dense</span>(num_species, activation=<span class="s">"softmax"</span>),
 ])
 model.<span class="f">compile</span>(optimizer=<span class="s">"adam"</span>,
-              loss=<span class="s">"categorical_crossentropy"</span>, metrics=[<span class="s">"accuracy"</span>])</pre>
+              loss=<span class="s">"sparse_categorical_crossentropy"</span>, metrics=[<span class="s">"accuracy"</span>])</pre>
           </div>
         </div>
       </section>
@@ -1456,12 +1456,12 @@ model.<span class="f">compile</span>(optimizer=<span class="s">"adam"</span>,
                 </h3>
                 <p>
                   Research into automated insect species recognition with deep
-                  learning and computer vision, comparing MobileNetV2 and
-                  EfficientNetB0 architectures for insect image classification.
+                  learning and computer vision, comparing a CNN trained from scratch
+                  with a pre-trained MobileNetV2 (transfer learning) across 16 insect species.
                 </p>
                 <div class="tags">
                   <span>Python</span><span>CNN</span><span>Deep Learning</span
-                  ><span>MobileNetV2</span><span>EfficientNetB0</span>
+                  ><span>MobileNetV2</span><span>Transfer Learning</span>
                 </div>
               </div>
             </article>
